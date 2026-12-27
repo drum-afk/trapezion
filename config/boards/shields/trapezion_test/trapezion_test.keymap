@@ -1,5 +1,26 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+/*
+ * trapezion_test — single-board bench-test keymap (5 rows x 6 cols, nice_nano v2 / TENSTAR ROBOT)
+ *
+ * 점퍼선 한 가닥으로 테스트하는 순서:
+ *   1) Fn3 레이어 켜기/끄기 : row3 col5  → Pro Micro 7 + 18  → TENSTAR 011 + 115  (&tog 3)
+ *   2) 레이어가 켜진 동안 맨 아래 줄 오른쪽 5칸이 무선 테스트 키:
+ *        col1 : &bt BT_SEL 0   → 020 + 113
+ *        col2 : &bt BT_SEL 1   → 022 + 113
+ *        col3 : &bt BT_SEL 2   → 024 + 113
+ *        col4 : &bt BT_CLR     → 100 + 113
+ *        col5 : &out OUT_TOG   → 011 + 113
+ *   3) 다 쓴 뒤에는 Fn3 자리(011 + 115)를 한 번 더 톡 대서 레이어 끄기.
+ *
+ * 기존 유선 테스트 키(그대로 유지):
+ *        Tab : row0 col0 → 2 + 21  → 017 + 031
+ *        A   : row1 col1 → 3 + 20  → 020 + 029
+ *        Esc : row4 col0 → 2 + 15  → 017 + 113
+ */
 
 / {
     keymap {
@@ -10,7 +31,7 @@
                 &kp TAB    &kp Q    &kp W    &kp E     &kp R     &kp T
                 &kp CAPS   &kp A    &kp S    &kp D     &kp F     &kp G
                 &kp LSHFT  &kp Z    &kp X    &kp C     &kp V     &kp B
-                &kp LCTRL  &kp LALT &kp LGUI &mo 1     &mo 2     &mo 3
+                &kp LCTRL  &kp LALT &kp LGUI &mo 1     &mo 2     &tog 3
                 &kp ESC    &kp F13  &kp F14  &kp F15   &kp LANG1 &kp SPACE
             >;
         };
@@ -37,11 +58,11 @@
 
         fn3 {
             bindings = <
-                &kp F1         &kp F2       &kp F3       &kp F4  &kp F5  &kp F6
-                &kp F7         &kp F8       &kp F9       &kp F10 &kp F11 &kp F12
-                &kp C_VOL_DN   &kp C_VOL_UP &kp C_MUTE   &trans  &trans  &trans
-                &trans         &trans       &trans       &trans  &trans  &trans
-                &bootloader    &trans       &trans       &trans  &trans  &trans
+                &kp F1         &kp F2       &kp F3       &kp F4         &kp F5    &kp F6
+                &kp F7         &kp F8       &kp F9       &kp F10        &kp F11   &kp F12
+                &kp C_VOL_DN   &kp C_VOL_UP &kp C_MUTE   &trans         &trans    &trans
+                &trans         &trans       &trans       &trans         &trans    &trans
+                &bootloader    &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2   &bt BT_CLR &out OUT_TOG
             >;
         };
     };
