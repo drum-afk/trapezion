@@ -1,0 +1,2 @@
+config SHIELD_TRAPEZION_TEST
+    def_bool $(shields_list_contains,trapezion_test)
